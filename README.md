@@ -12,7 +12,7 @@ Standard greedy approaches like **Nearest Neighbor (NN)** only look locally. The
 1. **Symmetry Balancing (Pseudo-Cities):** 
    If the map is heavily elongated (e.g., points along a highway or river), circular rings cut across the narrow strip inefficiently. The algorithm detects the main axis between the two farthest points and temporarily places two virtual "pseudo-cities" perpendicular to the midpoint to balance the coordinate grid. These virtual points are filtered out before building the actual tour.
 2. **Center of Mass & Radial Slicing:** 
-   Using the balanced center of mass, all real cities are grouped into concentric radial rings based on point density ($O(N)$).
+   Using the balanced center of mass, all real cities are grouped into concentric radial rings based on point density (`O(N)`).
 3. **Angular Sorting (Nested Polygons):** 
    Within each ring, cities are sorted by their polar angle around the center of mass, forming a clean, self-intersection-free closed polygon.
 4. **Bridge Stitching (`stitch_rings`):** 
@@ -24,13 +24,13 @@ Tested across multiple map topologies against classic **Nearest Neighbor (NN)** 
 
 | Map Type | RingBridge-TSP (Raw) | Nearest Neighbor (Raw) | RingBridge + 2-opt | NN + 2-opt |
 | :--- | :---: | :---: | :---: | :---: |
-| **Ring + Center ("Donut", 13 pts)** | **76.94** *(optimal)* | 76.94 | **76.94** | 76.94 |
+| **Ring + Center ("Donut", 13 pts)** | **76.94** *(optimal)* | 76.94 | **76.94** | **76.94** |
 | **3 Dense Clusters (30 pts)** | **248.12** | 257.03 | **226.40** | 239.96 |
 | **Random Uniform Map (50 pts)** | **619.45** | 621.99 | **576.10** | 579.40 |
 | **Average over 50 Maps (30 pts)** | **495.80** | 500.76 | **466.85** | 470.54 |
 
-* **Time Complexity:** $O(N^2)$ worst-case (dominated by edge-pair checks during ring stitching; radial and angular sorting runs in $O(N \log N)$).
-* **Space Complexity:** $O(N)$.
+* **Time Complexity:** `O(N^2)` worst-case (dominated by edge-pair checks during ring stitching; radial and angular sorting runs in `O(N log N)`).
+* **Space Complexity:** `O(N)`.
 
 ## Quick Start (C++)
 

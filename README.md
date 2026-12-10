@@ -18,7 +18,7 @@ Standard greedy approaches like **Nearest Neighbor (NN)** only look locally. The
 4. **Bridge Stitching (`stitch_rings`):** 
    Starting from the innermost core, each closed polygon is merged with the next outer layer. The algorithm finds the closest pair of edges between the two loops, cuts them, and reconnects them with two short parallel bridges (checking both clockwise and counter-clockwise traversal to avoid crossings).
 
-## Benchmark Results
+## Tour Length Comparison
 
 Tested across multiple map topologies against classic **Nearest Neighbor (NN)** (lower is better):
 
